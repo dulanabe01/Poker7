@@ -1686,15 +1686,15 @@ Deno.test("createNextHandTransitionPlan marks the last remaining player as champ
 Deno.test("getBlindLevelUpdateForHand returns the next blind level patch", () => {
 	const gameState = {
 		blindLevel: 0,
-		smallBlind: 10,
-		bigBlind: 20,
+		smallBlind: 20,
+		bigBlind: 40,
 	};
 
 	assertEquals(getBlindLevelUpdateForHand(7, gameState), {
 		gameStatePatch: {
 			blindLevel: 1,
-			bigBlind: 40,
-			smallBlind: 20,
+			bigBlind: 60,
+			smallBlind: 30,
 		},
 		blindsChanged: true,
 	});
